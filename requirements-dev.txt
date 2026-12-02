@@ -4,7 +4,7 @@ scikit-build-core==0.12.2
 cmake==4.4.5
 ninja==1.13.2
 pytest==9.1.1
-httpx==0.28.1
+httpx==0.29.0
 fakeredis==2.40.0
 matplotlib==3.11.2
 websocket-client==1.9.2
