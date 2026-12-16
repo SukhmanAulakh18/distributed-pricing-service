@@ -33,7 +33,7 @@ jobs:
       packages: write
       id-token: write  # keyless cosign signing via GitHub OIDC
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # For workflow_run, GITHUB_SHA is the default-branch tip, not the
           # commit ci tested; build exactly the tested one.
