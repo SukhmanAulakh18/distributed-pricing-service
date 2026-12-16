@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -46,7 +46,7 @@ jobs:
     # Advisory: a new upstream CVE must not block unrelated PRs. Read the log.
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -59,7 +59,7 @@ jobs:
       matrix:
         compiler: [g++, clang++]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: sudo apt-get update && sudo apt-get install -y ninja-build libgtest-dev
       - run: cmake -S core -B build -G Ninja -DMC_BUILD_TESTS=ON -DMC_BUILD_PYTHON=OFF -DCMAKE_CXX_COMPILER=${{ matrix.compiler }}
       - run: cmake --build build
@@ -69,7 +69,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build -f docker/tools.Dockerfile -t mc-tools .
       # Runner kernels randomize mmap with 32 bits of entropy, which TSan's
       # fixed shadow layout cannot fit: it segfaults at startup. Containers
@@ -83,7 +83,7 @@ jobs:
     timeout-minutes: 20
     needs: [python, cpp, memory, manifests, lint]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build -t mc-pricer:ci .
       - name: Smoke test the image
         run: |
@@ -97,7 +97,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: curl -sL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
       - name: Render and validate every overlay (KEDA CRDs from the community schema catalog)
         run: |
