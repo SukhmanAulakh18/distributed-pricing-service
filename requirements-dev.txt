@@ -5,7 +5,7 @@ cmake==4.4.5
 ninja==1.13.2
 pytest==9.2.0
 httpx==0.29.0
-fakeredis==2.40.0
+fakeredis==2.41.0
 matplotlib==3.11.2
 websocket-client==1.9.2
 ruff==0.17.6
